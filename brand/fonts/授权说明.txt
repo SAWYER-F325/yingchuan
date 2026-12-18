@@ -1,0 +1,18 @@
+brand/fonts/ 里的 woff2 是从两种字体裁出的子集，只含网页用到的字。两种字体的授权不同：
+
+1. 宋体 yc-serif-*.woff2
+   原字体：思源宋体 Source Han Serif CN 1.000
+   Copyright © 2017 Adobe Systems Incorporated (http://www.adobe.com/), with Reserved Font Name 'Source'.
+   协议：SIL Open Font License 1.1，全文在同目录的 OFL.txt。
+   按协议，裁过的字体属于改动版，不能再用保留名 “Source”，所以内部家族名改成了 YC Serif。
+
+2. 黑体 yc-sans-*.woff2
+   原字体：思源黑体 Source Han Sans CN 1.000
+   Copyright © 2014 Adobe Systems Incorporated. All Rights Reserved.
+   协议：Apache License 2.0，全文在同目录的 LICENSE-Apache-2.0.txt。
+   内部家族名改成了 YC Sans。
+
+改动说明（两种字体都适用）：映川为网页使用，从原字体裁出页面用到的字形子集，改了内部字体名，转成 woff2；字形本身没有改。
+字体文件内的描述字段（name ID 10）也写了这句改动说明，原版权和协议字段保留。
+
+重新裁剪：tools/fonts.py

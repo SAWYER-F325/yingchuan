@@ -1,0 +1,628 @@
+/* 映川品牌层：放在 fire-design 的 tokens.css、fire.css 之后引入。
+   上半部分只换设计包的变量（颜色、字体），组件本身不动；下半部分是映川自己的元素：
+   日、月、川流线、标志和官网各版块。这些都用 .yc-* 类名，不冒充设计包的 .fd-*。
+   能换的变量只限设计包 tokens.json 里 brand.overridable 列出的那些，换完用设计包的
+   node tools/contrast.mjs --brand brand/yingchuan.css 检查。
+   映川只有深色：底色偏黑，不做浅色。设计包默认就是深色（页面不写 data-theme="light" 就不会变浅），
+   所以这里只覆盖深色；浅色的状态色是给浅底配的，不能拿来配映川的黑底。 */
+
+@font-face { font-family: "YC Serif"; src: url("fonts/yc-serif-medium.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+@font-face { font-family: "YC Serif"; src: url("fonts/yc-serif-regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "YC Serif"; src: url("fonts/yc-serif-light.woff2") format("woff2"); font-weight: 300; font-display: swap; }
+@font-face { font-family: "YC Serif"; src: url("fonts/yc-serif-extralight.woff2") format("woff2"); font-weight: 200; font-display: swap; }
+@font-face { font-family: "YC Sans"; src: url("fonts/yc-sans-light.woff2") format("woff2"); font-weight: 300 400; font-display: swap; }
+@font-face { font-family: "YC Sans"; src: url("fonts/yc-sans-medium.woff2") format("woff2"); font-weight: 500 700; font-display: swap; }
+
+:root, [data-fd-mode="dark"] {
+  color-scheme: dark;
+
+  /* 映川的颜色（取自定稿 PPT 和标志说明） */
+  --yc-ground: #0F1214;      /* 偏黑的底 */
+  --yc-ink: #15181A;         /* 墨：奶白栏上的字和线 */
+  --yc-cream: #F5F0E6;       /* 奶白 */
+  --yc-sun: #EDA04C;         /* 日色，影视 */
+  --yc-moon: #DCD9D2;        /* 月色，AI */
+  --yc-serif: "YC Serif", "Songti SC", "Noto Serif SC", "Source Han Serif SC", serif;
+
+  /* 换掉设计包的底色、文字、主色 */
+  --fd-bg: var(--yc-ground);
+  --fd-surface: rgba(30, 36, 39, 0.55);
+  --fd-surface-solid: #181D20;
+  --fd-raised: #1E2427;
+  --fd-sunken: #0A0C0D;
+  --fd-field: rgba(10, 12, 13, 0.5);
+  --fd-line: rgba(245, 240, 230, 0.12);
+  --fd-line-strong: rgba(245, 240, 230, 0.22);
+  --fd-hover: rgba(245, 240, 230, 0.06);
+  --fd-press: rgba(245, 240, 230, 0.11);
+  --fd-scrim: rgba(5, 6, 7, 0.66);
+  --fd-ink: var(--yc-cream);
+  --fd-ink-2: #CBC9C3;
+  --fd-ink-3: #8F9496;
+  --fd-ink-disabled: #4F5558;
+
+  /* 能点的东西用奶白实底、墨字，不用渐变 */
+  --fd-brand: var(--yc-cream);
+  --fd-brand-2: var(--yc-cream);
+  --fd-brand-grad: linear-gradient(var(--yc-cream), var(--yc-cream));
+  --fd-on-brand: var(--yc-ink);
+  --fd-brand-soft: rgba(245, 240, 230, 0.1);
+  --fd-action: var(--yc-cream);
+  --fd-on-action: var(--yc-ink);
+  --fd-ring: rgba(245, 240, 230, 0.3);
+  --fd-focus: var(--yc-cream);
+  --fd-shadow-brand: none;
+  --fd-bubble-me: rgba(245, 240, 230, 0.1);
+
+  /* 页面底的两团流动柔光：左上是日，右下是月 */
+  --fd-glow-1: rgba(237, 160, 76, 0.2);
+  --fd-glow-2: rgba(237, 160, 76, 0.12);
+  --fd-glow-3: rgba(220, 217, 210, 0.08);
+  --fd-glow-4: rgba(220, 217, 210, 0.06);
+
+  --fd-font-sans: "YC Sans", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+  /* 大标题用宋体，中文不压字距（设计包的标题字体变量） */
+  --fd-font-display: var(--yc-serif);
+  --fd-display-weight: 500;
+  --fd-display-tracking: 0.02em;
+  /* 剧照就是作品，不压暗 */
+  --fd-image-dim: 1;
+  /* 内容区收窄一点：作品和说明不铺得太开 */
+  --fd-page-max: 1120px;
+
+  /* 映川页面自己的几种颜色 */
+  --yc-on-photo: #FFFFFF;                 /* 剧照上的字 */
+  --yc-on-photo-2: rgba(255, 255, 255, 0.78);
+  --yc-photo-shade: rgba(8, 10, 11, 0.78);/* 剧照底部压暗，托住上面的字 */
+  --yc-horizon: rgba(245, 240, 230, 0.32);/* 首屏的水平线 */
+  --yc-water: #252C30;                    /* 首屏水面的横线 */
+
+  /* 补充的几种颜色：都从“日、月、川”的时辰里来，只用在图形、圆点和细线上，正文仍是奶白 */
+  --yc-sun-hi: #F6C98A;                   /* 日光：日的亮边、光晕 */
+  --yc-dusk: #DE7A5E;                     /* 霞：人文影像 */
+  --yc-moon-hi: #C9DAEA;                  /* 月华：月在图形里的亮色，比月色清冷，和奶白的字分得开 */
+  --yc-moon-blue: #8FB3D6;                /* 月华蓝：AI 业务的点缀线和选中 */
+  --yc-night: #121726;                    /* 暮天：首屏天空的上沿 */
+  --yc-ember: #2C1F19;                    /* 地平线上的余温 */
+
+  /* 动效：沿用 Fire Ring 的三条曲线。展开用回弹，收起用快收，普通过渡用液态 */
+  --yc-liquid: cubic-bezier(.2, .8, .2, 1);
+  --yc-close: cubic-bezier(.32, .72, 0, 1);
+  --yc-spring: linear(0, 0.058, 0.194, 0.361, 0.529, 0.679, 0.802, 0.897, 0.964, 1.007, 1.032, 1.044, 1.046, 1.042, 1.035, 1.028, 1.02, 1.013, 1.008, 1);
+}
+
+.fd-page :is(.fd-hero__kicker, .fd-section__kicker, .fd-contact__kicker) { font-family: var(--yc-serif); letter-spacing: 0.24em; }
+
+/* 首屏切到“AI 业务”时整页的光：左上日的暖光退到四分之一，右上亮起一层清冷的月光。只动透明度，交给显卡合成 */
+.yc-moonlight { position: fixed; z-index: -1; right: -46vmax; top: -58vmax; width: 110vmax; height: 110vmax; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle closest-side, rgba(143, 179, 214, 0.26) 0%, rgba(143, 179, 214, 0.16) 30%, rgba(143, 179, 214, 0.065) 56%, rgba(143, 179, 214, 0.02) 76%, transparent 100%);
+  transition: opacity 1400ms var(--yc-liquid); }
+.fd-page::before { transition: opacity 1400ms var(--yc-liquid); }
+html[data-yc-mode="moon"] .yc-moonlight { opacity: 1; }
+html[data-yc-mode="moon"] .fd-page::before { opacity: calc(var(--fd-ambient-opacity) * 0.25); }
+@media (prefers-reduced-motion: reduce) { .yc-moonlight, .fd-page::before { transition: none; } }
+
+/* ---------- 映川自己的元素 ---------- */
+
+/* 英文小字：宋体、宽字距，跟在中文标题后面 */
+.yc-en { font-family: var(--yc-serif); font-weight: 400; font-size: var(--fd-text-caption); line-height: 1.4; letter-spacing: 0.22em; text-transform: uppercase; color: var(--fd-ink-3); }
+
+/* 日：一个实心圆，位置和大小由所在版块用 --x、--y、--r 给出（圆心） */
+.yc-sun { position: absolute; left: var(--x); top: var(--y); width: calc(var(--r) * 2); height: calc(var(--r) * 2); margin: calc(var(--r) * -1) 0 0 calc(var(--r) * -1); border-radius: 50%; pointer-events: none; }
+.yc-sun { background: var(--yc-sun); }
+
+/* 标志：深底用奶白版，剧照上用纯白版 */
+.yc-logo { display: block; height: auto; }
+
+/* 剧照说明：片名加场景 */
+.yc-cap { font-family: var(--yc-serif); font-size: var(--fd-text-caption); line-height: 1.5; letter-spacing: 0.04em; color: var(--fd-ink-2); }
+
+/* 细体大数字：年份、6 类、4 项 */
+.yc-num { font-family: var(--yc-serif); font-weight: 200; line-height: 1; letter-spacing: 0; font-variant-numeric: lining-nums; }
+
+
+/* 小图形：日（半日落在水平线上）代表影视，月（弯月）代表 AI，川（两道水纹）用在公司本身的版块。颜色按 data-tone */
+.yc-glyph { flex: none; display: inline-block; width: 16px; height: 16px; vertical-align: -0.12em; color: var(--yc-cream); transition: color 420ms var(--yc-liquid); }
+.yc-glyph[data-tone="sun"] { color: var(--yc-sun); }
+.yc-glyph[data-tone="dusk"] { color: var(--yc-dusk); }
+.yc-glyph[data-tone="moon"] { color: var(--yc-moon-hi); }
+.yc-glyph[data-tone="cream"] { color: var(--fd-ink-3); }
+
+/* ---------- 动效的公共写法 ---------- */
+/* 往上浮：写了 data-yc-rise 的容器，进入视野时子元素依次浮上来（Fire Ring 卡片入场的手法） */
+.yc-js [data-yc-rise] > * { opacity: 0; translate: 0 16px; }
+.yc-js [data-yc-rise].is-in > * { opacity: 1; translate: 0 0; transition: opacity 420ms var(--yc-liquid), translate 680ms var(--yc-spring); transition-delay: calc(var(--i, 0) * 70ms); }
+/* 按下时轻轻一缩 */
+.fd-page :is(.fd-btn, .yc-press) { transition: background-color var(--fd-dur-fast) var(--yc-liquid), color var(--fd-dur-fast) var(--yc-liquid), scale 160ms var(--yc-liquid); }
+.fd-page :is(.fd-btn, .yc-press):active { scale: 0.96; }
+/* 链接后的小箭头，悬停时往前挪一点 */
+.fd-link .fd-ico { transition: translate 420ms var(--yc-spring); }
+.fd-link:hover .fd-ico { translate: 3px 0; }
+@media (prefers-reduced-motion: reduce) {
+  .yc-js [data-yc-rise] > * { opacity: 1; translate: none; }
+  .fd-page :is(.fd-btn, .yc-press):active { scale: none; }
+}
+
+/* 作品信息：几项之间只用间距分开 */
+.fd-bench__meta:has(> span) { display: flex; flex-wrap: wrap; column-gap: 1.1em; }
+
+/* ================= 官网各版块 ================= */
+
+/* 眉题：宋体宽字距，后面跟一行英文 */
+.fd-section__kicker .yc-en, .fd-contact__kicker .yc-en { margin-left: 1.2em; }
+
+/* ---------- 页头：左边标志，中间目录浮岛，右边联系 ---------- */
+.fd-siteheader__brand .yc-logo { height: 30px; width: auto; }
+.yc-top .fd-siteheader__inner { max-width: calc(var(--fd-page-max) + 2 * var(--fd-space-gutter)); padding-inline: var(--fd-space-gutter); }
+.yc-top .fd-siteheader__actions { margin-left: 0; }
+.yc-top .fd-siteheader__brand { flex: 1 1 0; }
+.yc-top .fd-siteheader__actions { flex: 1 1 0; justify-content: flex-end; }
+
+/* 目录浮岛：一块深色的胶囊，点开时宽、高、圆角一起长开（展开用回弹 420ms，收起用快收 340ms） */
+.yc-island { position: relative; flex: none; width: var(--yc-island-w, 196px); height: 40px; }
+.yc-island__body {
+  position: absolute; top: 0; left: 50%; translate: -50% 0; z-index: 2;
+  width: var(--yc-island-w, 196px); height: 40px; overflow: hidden;
+  border-radius: 20px; background: #07090A; box-shadow: 0 0 0 0.5px var(--fd-line-strong), 0 18px 48px rgba(0, 0, 0, 0.5);
+  transition: width 340ms var(--yc-close), height 340ms var(--yc-close), border-radius 340ms var(--yc-close);
+}
+.yc-island[data-open] .yc-island__body {
+  width: var(--yc-island-open, min(560px, 100vw - 24px)); height: var(--yc-island-h, 320px); border-radius: 26px;
+  transition: width 420ms var(--yc-spring), height 420ms var(--yc-spring), border-radius 420ms var(--yc-spring);
+}
+.yc-island__pill {
+  display: flex; align-items: center; justify-content: center; gap: 10px; width: 100%; height: 40px; padding: 0 16px 0 18px;
+  border: 0; background: none; color: var(--fd-ink); font: inherit; font-size: var(--fd-text-small); letter-spacing: 0.08em; white-space: nowrap; cursor: pointer;
+}
+.yc-island__pill .yc-glyph { width: 15px; height: 15px; }
+.yc-island__now { display: inline-block; font-family: var(--yc-serif); }
+.yc-island__now.is-swap { animation: yc-swap 420ms var(--yc-spring) both; }
+@keyframes yc-swap { from { opacity: 0; translate: 0 8px; } to { opacity: 1; translate: 0 0; } }
+.yc-island__chev { width: 14px; height: 14px; fill: none; stroke: var(--fd-ink-3); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: rotate 420ms var(--yc-spring), stroke 240ms var(--yc-liquid); }
+.yc-island[data-open] .yc-island__chev { rotate: 180deg; stroke: var(--fd-ink); }
+.yc-island__pill:focus-visible { outline: 2px solid var(--fd-focus); outline-offset: -4px; border-radius: 20px; }
+
+.yc-island__menu { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 12px; padding: 8px 14px 16px; width: var(--yc-island-open, min(560px, 100vw - 24px)); }
+.yc-island__group { display: grid; align-content: start; gap: 2px; }
+.yc-island__label { margin: 0; padding: 6px 10px 4px; font-size: var(--fd-text-caption); letter-spacing: 0.16em; color: var(--fd-ink-3); }
+.yc-island__menu a:not(.fd-btn) {
+  display: flex; align-items: center; gap: 10px; min-height: 40px; padding: 0 10px; border-radius: 12px;
+  color: var(--fd-ink); text-decoration: none; font-family: var(--yc-serif); font-size: var(--fd-text-body); letter-spacing: 0.08em;
+  transition: background-color 420ms var(--yc-liquid);
+}
+.yc-island__menu a .yc-glyph { width: 15px; height: 15px; }
+.yc-island__menu a .yc-en { margin-left: auto; font-size: var(--fd-text-caption); letter-spacing: 0.14em; transition: color 240ms var(--yc-liquid), translate 420ms var(--yc-spring); }
+.yc-island__menu a:hover { background: var(--fd-hover); transition-duration: 240ms; }
+.yc-island__menu a:hover .yc-en { color: var(--fd-ink-2); translate: -2px 0; }
+.yc-island__menu a[aria-current="true"] { background: var(--fd-press); }
+.yc-island__menu a:focus-visible { outline: 2px solid var(--fd-focus); outline-offset: -2px; }
+.yc-island__cta { grid-column: 1 / -1; justify-self: stretch; margin-top: 6px; }
+/* 展开时各行依次浮上来 */
+/* 收起时不只是透明，还要 visibility: hidden，读屏和检查都当它不在；等淡出做完再藏 */
+.yc-island__menu > * { opacity: 0; visibility: hidden; translate: 0 -6px; transition: opacity 200ms var(--yc-liquid), translate 300ms var(--yc-liquid), visibility 0s linear 300ms; }
+.yc-island[data-open] .yc-island__menu > * { opacity: 1; visibility: visible; translate: 0 0; transition: opacity 280ms var(--yc-liquid), translate 420ms var(--yc-spring), visibility 0s; transition-delay: calc(80ms + var(--i, 0) * 40ms); }
+/* 没有脚本时：鼠标移上去或键盘移进去就展开 */
+html:not(.yc-js) .yc-island:is(:hover, :focus-within) .yc-island__body { width: min(560px, 100vw - 24px); height: 320px; border-radius: 26px; }
+html:not(.yc-js) .yc-island:is(:hover, :focus-within) .yc-island__menu > * { opacity: 1; visibility: visible; translate: 0 0; }
+@media (max-width: 760px) {
+  .yc-top .fd-siteheader__actions { display: none; }
+  .yc-top .fd-siteheader__brand { flex: 0 1 auto; }
+  .yc-island { margin-left: auto; }
+  .yc-island__body { left: auto; right: 0; translate: none; }
+  .yc-island__menu { grid-template-columns: minmax(0, 1fr); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yc-island__body, .yc-island[data-open] .yc-island__body, .yc-island__menu > *, .yc-island[data-open] .yc-island__menu > * { transition-duration: 1ms; transition-delay: 0ms; }
+  .yc-island__now.is-swap { animation: none; }
+}
+
+/* ---------- 第一屏：暮天、日落在川面上，水里是它的倒影 ---------- */
+/* 往下滚时日沉进水里（--p 从 0 到 1，由脚本按滚动写入）；指针左右移动时日和倒影跟着挪一点（脚本逐帧缓动，直接写 translate）。
+   点副标题里的“AI 业务”切到月（data-mode="moon"）：日沉下去，月从水面升起，天色、光晕和倒影一起转冷。 */
+@property --yc-set { syntax: "<length>"; inherits: false; initial-value: 0px; }
+/* 日月在口号右下方、版心偏右处（--sx、--mox 按版心宽度的比例算，不放在正中间）；--lift 是日心高出水面几个半径 */
+.yc-dusk { position: relative; overflow: hidden; height: max(600px, calc(100svh - 64px)); --hz: 60%; --r: clamp(84px, 10vw, 168px); --fs: clamp(46px, 6.4vw, 112px);
+  --cl: max(var(--fd-space-gutter), 50% - var(--fd-page-max) / 2); --cw: min(var(--fd-page-max), 100% - 2 * var(--fd-space-gutter));
+  --sx: calc(var(--cl) + var(--cw) * 0.72); --mox: calc(var(--cl) + var(--cw) * 0.74); --lift: 0.2; --p: 0; }
+.yc-dusk__sky { position: absolute; left: 0; right: 0; top: 0; height: var(--hz); overflow: hidden;
+  background: linear-gradient(to bottom, var(--yc-ground), var(--yc-night) 38%, #1A1A24 70%, var(--yc-ember)); }
+.yc-dusk__night { position: absolute; inset: 0; background: linear-gradient(to bottom, var(--yc-ground), #0E1522 45%, #14202C 80%, #17242E); opacity: 0; transition: opacity 1400ms var(--yc-liquid); }
+.yc-dusk__halo { position: absolute; left: var(--sx); top: calc(100% - var(--r) * var(--lift)); width: calc(var(--r) * 7); height: calc(var(--r) * 4.2); translate: -50% -50%; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(closest-side, rgba(237, 160, 76, 0.32), rgba(222, 122, 94, 0.12) 55%, transparent);
+  opacity: calc(1 - var(--p) * 0.85); transition: opacity 1200ms var(--yc-liquid); }
+.yc-dusk__halo--moon { left: var(--mox); top: calc(100% - var(--r) * 1.5); width: calc(var(--r) * 6); height: calc(var(--r) * 5);
+  background: radial-gradient(closest-side, rgba(143, 179, 214, 0.22), rgba(143, 179, 214, 0.06) 60%, transparent); opacity: 0; }
+/* 日和月：位置由 --x、--y 给出，日月交替 --yc-set 和滚动 --p 写在 transform 里；日入场时从水下升起是外面一层 .yc-dusk__sunrise 的 transform 动画（交给显卡，页面刚打开时也不卡）；
+   指针左右移动时的跟随由脚本逐帧写 translate，不用过渡（过渡每次都从头起步，跟手时会一顿一顿） */
+.yc-dusk__sunrise { position: absolute; inset: 0; pointer-events: none; }
+.yc-dusk__sky .yc-sun { transform: translateY(calc(var(--yc-set) + var(--p) * var(--r) * (1.25 + var(--lift))));
+  transition: --yc-set 1500ms var(--yc-close); }
+.yc-dusk__sun { --x: var(--sx); --y: calc(100% - var(--r) * var(--lift)); background: radial-gradient(circle at 50% 30%, var(--yc-sun-hi), var(--yc-sun) 62%); }
+.yc-dusk__moon { --x: var(--mox); --y: calc(100% - var(--r) * 1.5); --r: calc(var(--rr, 1) * clamp(58px, 6.6vw, 112px));
+  background: radial-gradient(circle at 38% 34%, #F4F2EC, var(--yc-moon) 68%);
+  -webkit-mask: radial-gradient(circle at 82% 30%, transparent 0 41%, #000 42%); mask: radial-gradient(circle at 82% 30%, transparent 0 41%, #000 42%);
+  --yc-set: calc(var(--r) * 3.2); }
+.yc-dusk[data-mode="moon"] .yc-dusk__sun { --yc-set: calc(var(--r) * (1.4 + var(--lift))); }
+.yc-dusk[data-mode="moon"] .yc-dusk__moon { --yc-set: 0px; transition: --yc-set 1700ms var(--yc-close) 250ms; }
+.yc-dusk[data-mode="moon"] .yc-dusk__night { opacity: 1; }
+.yc-dusk[data-mode="moon"] .yc-dusk__halo { opacity: 0; }
+.yc-dusk[data-mode="moon"] .yc-dusk__halo--moon { opacity: calc(1 - var(--p) * 0.85); transition-delay: 300ms; }
+
+.yc-dusk__water { position: absolute; left: 0; right: 0; top: var(--hz); bottom: 0; overflow: hidden; border-top: 1px solid var(--yc-horizon);
+  background: linear-gradient(to bottom, #161515, var(--yc-ground) 45%); }
+.yc-dusk__refl { position: absolute; inset: 0; transition: opacity 1100ms var(--yc-liquid); }
+.yc-dusk__refl .yc-sun { --x: var(--sx); --y: 0%; visibility: hidden; }
+.yc-dusk__refl--moon { opacity: 0; }
+.yc-dusk__refl--moon .yc-sun { --x: var(--mox); --r: clamp(46px, 5vw, 86px); }
+.yc-dusk__refl--moon .yc-reflect { color: #C9D3DC; }
+.yc-dusk[data-mode="moon"] .yc-dusk__refl { opacity: 0; }
+.yc-dusk[data-mode="moon"] .yc-dusk__refl--moon { opacity: 1; transition-delay: 500ms; }
+.yc-reflect { position: absolute; inset: 0; color: var(--yc-sun);
+  transform-origin: 50% 0; transform: scaleY(calc(1 - var(--p) * 0.7)); opacity: calc(1 - var(--p) * 0.5); }
+.yc-reflect svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.yc-reflect line { stroke: var(--yc-water); stroke-width: 1; }
+.yc-reflect i { position: absolute; border-radius: 999px; background: currentColor; opacity: var(--a); }
+
+.yc-dusk__text, .yc-dusk__sub { position: absolute; z-index: 1; left: 0; right: 0; width: min(100%, calc(var(--fd-page-max) + 2 * var(--fd-space-gutter))); margin-inline: auto; padding-inline: var(--fd-space-gutter); }
+.yc-dusk__text { top: 0; height: var(--hz); display: flex; flex-direction: column; justify-content: flex-start; padding-top: clamp(28px, 7vh, 80px); translate: 0 calc(var(--p) * -48px); }
+.yc-dusk__logo { width: clamp(200px, 17vw, 270px); margin-bottom: clamp(20px, 3.6vh, 40px); }
+.yc-dusk h1 { margin: 0; font-family: var(--yc-serif); font-weight: 300; font-size: var(--fs); line-height: 1.22; letter-spacing: 0.14em; }
+.yc-line { display: block; overflow: hidden; padding-bottom: 0.04em; }
+.yc-line > span { display: block; }
+.yc-dusk__sub { top: calc(var(--hz) + clamp(28px, 5vh, 52px)); }
+.yc-dusk__line { display: flex; align-items: center; flex-wrap: wrap; gap: 10px 0; margin: 0; font-family: var(--yc-serif); font-size: clamp(18px, 1.5vw, 22px); letter-spacing: 0.12em; color: var(--fd-ink); }
+.yc-dusk__and { margin-inline: 0.6em; color: var(--fd-ink-3); }
+/* 日月切换：两个词就是两颗胶囊按钮，前面带日、月小图标，一看就知道能点；选中的那颗描上日色或月色，图标亮起来。
+   底色都是不透明的（压在水面横线上，半透明会让线透过来打架），数值是水面色叠上对应色调算出来的 */
+.yc-mode { display: inline-flex; align-items: center; gap: 0.5em; padding: 0.42em 1em 0.42em 0.8em; border: 1px solid rgba(239, 234, 224, 0.24); border-radius: 999px;
+  background: #202328; color: var(--fd-ink-2); font: inherit; letter-spacing: inherit; line-height: 1.2; cursor: pointer;
+  transition: color 420ms var(--yc-liquid), border-color 420ms var(--yc-liquid), background-color 420ms var(--yc-liquid); }
+.yc-mode .yc-glyph { width: 1em; height: 1em; vertical-align: 0; color: var(--fd-ink-3); transition: color 420ms var(--yc-liquid), scale 520ms var(--yc-spring); }
+.yc-mode:hover { color: var(--fd-ink); border-color: rgba(239, 234, 224, 0.42); background: #282C2F; transition-duration: 240ms; }
+.yc-mode[data-yc-mode="sun"]:hover .yc-glyph { color: var(--yc-sun); }
+.yc-mode[data-yc-mode="moon"]:hover .yc-glyph { color: var(--yc-moon-hi); }
+.yc-mode[aria-pressed="true"] { color: var(--fd-ink); cursor: default; }
+.yc-mode[data-yc-mode="sun"][aria-pressed="true"] { border-color: rgba(237, 160, 76, 0.62); background: #312B25; }
+.yc-mode[data-yc-mode="moon"][aria-pressed="true"] { border-color: rgba(143, 179, 214, 0.66); background: #272F38; }
+.yc-mode[data-yc-mode="sun"][aria-pressed="true"] .yc-glyph { color: var(--yc-sun); }
+.yc-mode[data-yc-mode="moon"][aria-pressed="true"] .yc-glyph { color: var(--yc-moon-hi); }
+.yc-mode:active { scale: 0.97; }
+.yc-mode:focus-visible { outline: 2px solid var(--fd-focus); outline-offset: 3px; }
+/* 入场后没选中的那颗轻轻亮一下，提示可以换；只在第一次，减少动态效果时不做 */
+@media (prefers-reduced-motion: no-preference) { .yc-js .yc-dusk:not(.is-tried) .yc-mode[aria-pressed="false"] { animation: yc-mode-hint 1600ms var(--yc-liquid) 2400ms both; } }
+@keyframes yc-mode-hint { 40% { border-color: rgba(239, 234, 224, 0.5); background-color: #2C3033; color: var(--fd-ink); } }
+.yc-dusk__sub .yc-en { margin: 14px 0 0; font-size: var(--fd-text-small); letter-spacing: 0.22em; color: var(--fd-ink-2); text-wrap: balance; }   /* 手机上放不下一行时分成两行一样长，不把 AND 挂在行尾 */
+.yc-dusk__sub .fd-hero__actions { justify-content: flex-start; margin-top: 32px; }
+[data-yc-by-mode].is-swap { animation: yc-swap 420ms var(--yc-spring) both; }
+
+/* 入场：标志先淡入，两行字依次从下面升上来，日从水下升到地平线，倒影一道道铺开 */
+.yc-js .yc-dusk__logo { animation: yc-fade 900ms var(--yc-liquid) 100ms both; }
+.yc-js .yc-line > span { animation: yc-line-in 1100ms var(--yc-close) both; }
+.yc-js .yc-line:nth-child(2) > span { animation-delay: 160ms; }
+.yc-js .yc-line:nth-child(3) > span { animation-delay: 300ms; }
+.yc-js .yc-dusk__sub { animation: yc-fade 900ms var(--yc-liquid) 700ms both; }
+.yc-js .yc-dusk__sunrise { animation: yc-sun-in 1800ms var(--yc-close) 200ms backwards; }
+.yc-js .yc-dusk__halo:not(.yc-dusk__halo--moon) { animation: yc-fade 2200ms var(--yc-liquid) 500ms backwards; }
+.yc-js .yc-reflect i { animation: yc-stripe-in 900ms var(--yc-liquid) calc(900ms + var(--k, 0) * 55ms) both, yc-ripple var(--t, 5s) ease-in-out calc(var(--k, 0) * 55ms) infinite alternate; }   /* 摇晃比入场先开始：从 0 跳到 -dx 那一下发生在光条还透明的时候，看不见 */
+@keyframes yc-fade { from { opacity: 0; } }
+@keyframes yc-line-in { from { translate: 0 105%; } to { translate: 0 0; } }
+@keyframes yc-sun-in { from { transform: translateY(calc(var(--r) * (1.1 + var(--lift)))); } to { transform: none; } }
+@keyframes yc-stripe-in { from { scale: 0.06 1; opacity: 0; } to { scale: 1 1; opacity: var(--a); } }
+@keyframes yc-ripple { from { translate: calc(var(--dx, 4px) * -1) 0; } to { translate: var(--dx, 4px) 0; } }
+
+@media (max-width: 760px) {
+  .yc-dusk { height: 700px; --hz: 336px; --r: 60px; --sx: calc(100% - var(--fd-space-gutter) - var(--r) * 1.1); --mox: calc(100% - var(--fd-space-gutter) - var(--r) * 1.2); --lift: 0.08; }
+  .yc-dusk__moon { --r: 44px; }
+  .yc-dusk__refl--moon .yc-sun { --r: 36px; }
+  .yc-dusk__text { padding-top: 28px; }
+  .yc-dusk__logo { margin-bottom: 28px; }
+  .yc-dusk__sub { top: calc(var(--hz) + var(--r) * 2.6); }
+  .yc-dusk__sub .yc-en { font-size: var(--fd-text-caption); letter-spacing: 0.16em; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yc-dusk { --p: 0 !important; }
+  .yc-js :is(.yc-dusk__logo, .yc-line > span, .yc-dusk__sub, .yc-dusk__sunrise, .yc-dusk__halo, .yc-reflect i, .yc-mode) { animation: none; }
+  .yc-dusk *, .yc-dusk *::after { transition-duration: 1ms !important; transition-delay: 0ms !important; }
+}
+
+/* ---------- 关于映川：两张拍摄现场，下面是业务品类和制作职能 ---------- */
+.yc-about__shots .fd-image figcaption { font-family: var(--yc-serif); letter-spacing: 0.04em; }
+.yc-facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 var(--fd-space-9); margin: var(--fd-space-block) 0 0; }
+.yc-facts > div { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--fd-space-5); align-items: baseline; padding-top: var(--fd-space-6); border-top: 0.5px solid var(--fd-line); }
+.yc-facts dt { font-family: var(--yc-serif); font-size: var(--fd-text-small); letter-spacing: 0.16em; color: var(--fd-ink-3); }
+.yc-facts dt .yc-en { display: block; margin-top: 6px; }
+.yc-facts dd { margin: 0 calc(-1 * var(--fd-space-7)) 0 0; font-family: var(--yc-serif); font-size: var(--fd-text-body-lg); line-height: 1.9; letter-spacing: 0.08em; text-wrap: balance; }   /* 换行时各行一样长，不会单剩一项在下一行 */
+.yc-facts dd > span { display: inline-block; margin-right: var(--fd-space-7); }
+@container (max-width: 720px) {
+  .yc-facts { grid-template-columns: minmax(0, 1fr); gap: var(--fd-space-6); }
+}
+
+/* ---------- 业务范围：日是影视，月是 AI；细体大数字说几类 ---------- */
+.yc-svc { display: grid; gap: var(--fd-space-block); }
+.yc-svc__group { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--fd-space-8) var(--fd-space-9); padding-top: var(--fd-space-8); border-top: 0.5px solid var(--fd-line); }
+.yc-svc__count { display: flex; align-items: center; gap: var(--fd-space-5); margin: 0; }
+.yc-svc__count .yc-num { font-size: clamp(72px, 7.4vw, 112px); }
+.yc-svc__unit { margin-left: 0.3em; font-family: var(--yc-serif); font-size: var(--fd-text-title-sm); letter-spacing: 0.1em; color: var(--fd-ink-2); }
+.yc-svc__count { align-items: baseline !important; gap: 0 !important; }
+.yc-svc__group h3 .yc-glyph, .yc-track .yc-glyph { width: 20px; height: 20px; margin-right: 10px; vertical-align: -0.16em; }
+.yc-svc__group h3 { margin: var(--fd-space-5) 0 0; font-family: var(--yc-serif); font-weight: 500; font-size: var(--fd-text-title); line-height: var(--fd-leading-title); letter-spacing: 0.08em; }
+.yc-svc__group h3 .yc-en { display: block; margin-top: 8px; }
+.yc-svc__list { --cols: 3; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: var(--fd-space-9) var(--fd-space-8); margin: 0; padding: 0; list-style: none; }
+.yc-svc__list[data-cols="2"] { --cols: 2; }
+.yc-svc__no { font: var(--fd-text-caption) / var(--fd-leading-caption) var(--fd-font-mono); letter-spacing: 0.06em; color: var(--fd-ink-3); }
+.yc-svc__list h4 { margin: var(--fd-space-3) 0 0; font-family: var(--yc-serif); font-weight: 500; font-size: var(--fd-text-title-sm); line-height: var(--fd-leading-title-sm); letter-spacing: 0.06em; }
+.yc-svc__list p { margin: var(--fd-space-3) 0 0; font-size: var(--fd-text-body); line-height: 1.85; color: var(--fd-ink-2); }
+@container (max-width: 760px) {
+  .yc-svc__group { grid-template-columns: minmax(0, 1fr); }
+  .yc-svc__list, .yc-svc__list[data-cols="2"] { --cols: 2; }
+}
+@container (max-width: 460px) {
+  .yc-svc__list, .yc-svc__list[data-cols="2"] { --cols: 1; }
+}
+
+/* ---------- 章节开场：川流线绕过日、半日、弯月 ----------
+   图形由 yingchuan.js 画在 .yc-ch__art 的 canvas 里：商业影像是日，人文影像是半日落在地平线上（流线只在水里），AI 业务是弯月。
+   电脑上图形在右、文字在左；手机上图形在顶上 --art-h 高的一块里（脚本按同一个高度摆主体），文字从下面开始。 */
+.yc-ch { position: relative; isolation: isolate; display: grid; align-items: center; min-height: clamp(540px, 74svh, 780px); margin-top: var(--fd-space-section); overflow: hidden; background: var(--fd-bg); scroll-margin-top: 64px;
+  --tone: var(--yc-sun); --tone-hi: var(--yc-sun-hi); --tone-soft: rgba(237, 160, 76, 0.16); }
+.yc-ch[data-tone="dusk"] { --tone: var(--yc-dusk); --tone-hi: #F0A98E; --tone-soft: rgba(222, 122, 94, 0.16); }
+.yc-ch[data-tone="moon"] { --tone: var(--yc-moon-blue); --tone-hi: var(--yc-moon-hi); --tone-soft: rgba(143, 179, 214, 0.14); }
+.yc-ch__art { position: absolute; inset: 0; z-index: -2; }
+.yc-ch__art > canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.yc-ch::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;   /* 文字一侧压暗，线再亮字也清楚 */
+  background: linear-gradient(90deg, var(--fd-bg) 0 24%, color-mix(in srgb, var(--fd-bg) 70%, transparent) 40%, transparent 62%); }
+.yc-ch__text { width: min(100%, calc(var(--fd-page-max) + 2 * var(--fd-space-gutter))); margin-inline: auto; padding: var(--fd-space-block) var(--fd-space-gutter); }
+.yc-ch__text > * { max-width: 520px; }
+.yc-ch__no { margin: 0; font: var(--fd-text-caption) / 1.4 var(--fd-font-mono); letter-spacing: 0.24em; color: var(--tone); }
+.yc-ch h2 { margin: 18px 0 10px; font-family: var(--yc-serif); font-weight: 500; font-size: clamp(46px, 5.8vw, 92px); line-height: 1.16; letter-spacing: 0.14em; }
+.yc-ch .yc-en { margin: 0; }
+.yc-ch__lede { margin: 26px 0 0; font-family: var(--yc-serif); font-size: clamp(17px, 1.4vw, 20px); line-height: 1.75; letter-spacing: 0.08em; color: var(--fd-ink-2); }
+/* 本章索引：点了跳到对应作品 */
+.yc-ch__chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 30px 0 0; padding: 0; list-style: none; }
+.yc-ch__chips a { display: inline-flex; align-items: center; gap: 8px; min-height: 36px; padding: 0 16px; border-radius: 999px; box-shadow: inset 0 0 0 0.5px var(--fd-line-strong);
+  background: color-mix(in srgb, var(--fd-bg) 60%, transparent); color: var(--fd-ink-2); font-size: var(--fd-text-small); letter-spacing: 0.04em; text-decoration: none;
+  transition: box-shadow 420ms var(--yc-liquid), color 420ms var(--yc-liquid), background-color 420ms var(--yc-liquid), scale 160ms var(--yc-liquid); }
+.yc-ch__chips a::after { content: ""; flex: none; width: 10px; height: 10px; background: var(--fd-ink-3);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1v7.4M1.8 5.4 5 8.6l3.2-3.2' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M5 1v7.4M1.8 5.4 5 8.6l3.2-3.2' fill='none' stroke='%23000' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / contain no-repeat;
+  transition: translate 420ms var(--yc-spring), background-color 240ms var(--yc-liquid); }
+.yc-ch__chips a:hover { box-shadow: inset 0 0 0 1px var(--tone); background: var(--tone-soft); color: var(--fd-ink); transition-duration: 240ms; }
+.yc-ch__chips a:hover::after { translate: 0 2px; background: var(--tone); }
+.yc-ch__chips a:active { scale: 0.96; }
+.yc-ch__chips a:focus-visible { outline: 2px solid var(--fd-focus); outline-offset: 2px; }
+/* AI 那章的三个数字 */
+.yc-ch__stats { display: flex; flex-wrap: wrap; gap: 14px 40px; margin: 30px 0 0; padding: 0; list-style: none; }
+.yc-ch__stats li { display: flex; align-items: baseline; gap: 8px; font-family: var(--yc-serif); font-size: var(--fd-text-small); letter-spacing: 0.06em; color: var(--fd-ink-2); }
+.yc-ch__stats .yc-num { font-size: clamp(40px, 3.8vw, 60px); color: var(--fd-ink); }
+/* 章节索引跳到的作品，停在页头下面 */
+#w-shenghuo, .fd-bench__group[id] { scroll-margin-top: 88px; }
+@media (max-width: 760px) {
+  .yc-ch { --art-h: 330px; align-items: start; min-height: 0; }
+  .yc-ch__text { padding-top: var(--art-h); padding-bottom: 64px; }
+  .yc-ch::before { background: linear-gradient(180deg, transparent 0 calc(var(--art-h) - 70px), var(--fd-bg) calc(var(--art-h) + 20px)); }
+}
+
+/* ================= AI 业务：三块能操作的演示 ================= */
+/* 月色工作台：底子比页面略冷，边线带一点月华蓝，和前面暖色的作品区分开 */
+.yc-ai { --yc-desk-line: rgba(143, 179, 214, 0.2); --yc-desk-bg: linear-gradient(180deg, rgba(143, 179, 214, 0.07), rgba(143, 179, 214, 0.02)); }
+.yc-ai__block { scroll-margin-top: 80px; }
+.yc-ai__block + .yc-ai__block { margin-top: clamp(88px, 11vw, 152px); }
+.yc-ai__head { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 9fr); gap: var(--fd-space-4) var(--fd-space-9); align-items: baseline; padding-top: var(--fd-space-7); border-top: 0.5px solid var(--fd-line); }
+.yc-ai__no { grid-row: span 2; margin: 0; font: 200 clamp(56px, 5.4vw, 84px) / 1 var(--yc-serif); color: var(--yc-moon-blue); }
+.yc-ai__head h3 { margin: 0; font-family: var(--yc-serif); font-weight: 500; font-size: clamp(26px, 2.6vw, 36px); line-height: 1.3; letter-spacing: 0.08em; }
+.yc-ai__head p:last-child { margin: 0; max-width: 42em; font-size: var(--fd-text-body-lg); line-height: 1.85; color: var(--fd-ink-2); }
+@container (max-width: 760px) { .yc-ai__head { grid-template-columns: minmax(0, 1fr); } .yc-ai__no { grid-row: auto; font-size: 48px; } }
+
+/* 一、内容生成台：原图 → 流程 → 成品 */
+.yc-studio { margin-top: var(--fd-space-9); padding: 18px 22px 22px; border-radius: 28px; background: var(--yc-desk-bg); box-shadow: inset 0 0 0 0.5px var(--yc-desk-line); }
+.yc-studio__tabs { margin-bottom: 22px; }
+.yc-ai .fd-pills[data-slide] .fd-pills__ind { transition: translate 460ms var(--yc-spring), transform 460ms var(--yc-spring), width 460ms var(--yc-spring); }
+.yc-studio__panel { display: grid; grid-template-columns: minmax(0, 2.6fr) minmax(0, 2.6fr) minmax(0, 6.8fr); gap: clamp(16px, 2.4vw, 32px); align-items: stretch; min-height: 420px; }
+.yc-studio__panel[hidden] { display: none; }
+.yc-studio__in { margin: 0; display: grid; align-content: start; gap: 12px; }
+.yc-studio__in img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 18px; background: var(--fd-sunken); }
+.yc-studio__in figcaption { display: grid; gap: 2px; font-size: var(--fd-text-caption); line-height: 1.5; color: var(--fd-ink-3); }
+.yc-studio__in figcaption b { font-family: var(--yc-serif); font-weight: 500; font-size: var(--fd-text-small); letter-spacing: 0.08em; color: var(--fd-ink); }
+.yc-studio__flow { display: flex; flex-direction: column; justify-content: center; gap: 22px; }
+.yc-studio__steps { counter-reset: st; display: grid; gap: 0; margin: 0; padding: 0; list-style: none; }
+.yc-studio__steps li { counter-increment: st; position: relative; display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 12px; padding: 0 0 22px; font-family: var(--yc-serif); font-size: var(--fd-text-body); line-height: 1.5; letter-spacing: 0.06em; color: var(--fd-ink-3); transition: color 420ms var(--yc-liquid); }
+.yc-studio__steps li::before { content: "0" counter(st); display: grid; place-items: center; width: 30px; height: 30px; border-radius: 50%; box-shadow: inset 0 0 0 0.5px var(--fd-line-strong); font: var(--fd-text-caption) / 1 var(--fd-font-mono); color: var(--fd-ink-3); transition: background-color 420ms var(--yc-liquid), color 420ms var(--yc-liquid), box-shadow 420ms var(--yc-liquid); }
+.yc-studio__steps li::after { content: ""; position: absolute; left: 13.5px; top: 32px; bottom: 4px; width: 1px; background: var(--fd-line); }
+.yc-studio__steps li:last-child { padding-bottom: 0; }
+.yc-studio__steps li:last-child::after { display: none; }
+.yc-studio__steps li.is-on { color: var(--fd-ink); }
+.yc-studio__steps li.is-on::before { background: var(--yc-moon-blue); color: var(--yc-ink); box-shadow: none; }
+.yc-studio__state { align-self: flex-start; }
+.yc-studio__out { display: grid; grid-template-columns: minmax(0, 1fr) clamp(84px, 9vw, 120px); gap: 14px; }
+.yc-studio__main { position: relative; margin: 0; overflow: hidden; border-radius: 20px; background: var(--fd-sunken); }
+.yc-studio__main img { display: block; width: 100%; height: 100%; min-height: 380px; max-height: 560px; object-fit: cover; object-position: var(--focus, 50% 40%); }
+.yc-studio__main figcaption { position: absolute; left: 12px; bottom: 12px; padding: 5px 12px; border-radius: 999px; background: rgba(8, 10, 11, 0.72); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); font-family: var(--yc-serif); font-size: var(--fd-text-small); letter-spacing: 0.06em; color: var(--yc-on-photo); }
+.yc-studio__thumbs { display: grid; align-content: start; gap: 10px; }
+.yc-studio__thumbs button { position: relative; padding: 0; border: 0; border-radius: 14px; overflow: hidden; background: var(--fd-sunken); cursor: pointer; opacity: 0.55; transition: opacity 420ms var(--yc-liquid), box-shadow 420ms var(--yc-liquid), scale 160ms var(--yc-liquid); }
+.yc-studio__thumbs button:hover { opacity: 0.85; transition-duration: 240ms; }
+.yc-studio__thumbs button:active { scale: 0.96; }
+.yc-studio__thumbs button[aria-pressed="true"] { opacity: 1; box-shadow: 0 0 0 2px var(--yc-moon-blue); }
+.yc-studio__thumbs button:focus-visible { outline: 2px solid var(--fd-focus); outline-offset: 2px; }
+.yc-studio__thumbs img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: cover; object-position: var(--focus, 50% 40%); }
+/* AI 漫剧：没有成片画面，左边是三格分镜示意，右边写成品规格 */
+.yc-board { display: grid; gap: 10px; align-content: start; }
+.yc-board__frame { position: relative; display: block; aspect-ratio: 16 / 9; border-radius: 12px; background: linear-gradient(180deg, #121A22, #0B0F13); box-shadow: inset 0 0 0 0.5px var(--yc-desk-line); overflow: hidden; }
+.yc-board__frame i { position: absolute; left: 10px; top: 8px; font: normal var(--fd-text-caption) / 1 var(--fd-font-mono); color: var(--fd-ink-3); }
+.yc-board__moon { position: absolute; right: 22%; top: 24%; width: 18%; aspect-ratio: 1; border-radius: 50%; background: var(--yc-moon-hi); -webkit-mask: radial-gradient(circle at 80% 30%, transparent 0 40%, #000 41%); mask: radial-gradient(circle at 80% 30%, transparent 0 40%, #000 41%); }
+.yc-board__figure { position: absolute; left: 40%; bottom: 0; width: 14%; height: 62%; border-radius: 40% 40% 6px 6px; background: #2A3540; }
+.yc-board__figure::before { content: ""; position: absolute; left: 18%; top: -34%; width: 64%; aspect-ratio: 1; border-radius: 50%; background: #2A3540; }
+.yc-board__river { position: absolute; inset: auto 0 22% 0; height: 30%; background: repeating-linear-gradient(to bottom, rgba(143, 179, 214, 0.28) 0 1px, transparent 1px 7px); }
+.yc-studio__out--text { display: flex; flex-direction: column; justify-content: center; gap: 16px; padding: clamp(20px, 3vw, 40px); border-radius: 20px; background: var(--fd-sunken); }
+.yc-studio__result { display: flex; align-items: baseline; gap: 14px; margin: 0; font-family: var(--yc-serif); font-size: var(--fd-text-title-sm); letter-spacing: 0.1em; }
+.yc-studio__result .yc-num { font-size: clamp(56px, 6vw, 96px); color: var(--yc-moon-hi); }
+.yc-studio__desc { margin: 0; max-width: 28em; font-size: var(--fd-text-body); line-height: 1.85; color: var(--fd-ink-2); }
+.yc-studio > .yc-note { margin-top: 16px; }
+/* 切换时：新面板的三块依次从切换方向滑进来；成品图换图时轻轻放大落定 */
+.yc-studio__panel.is-enter > * { animation: yc-slide-in 520ms var(--yc-spring) both; animation-delay: calc(var(--i, 0) * 60ms); }
+@keyframes yc-slide-in { from { opacity: 0; translate: calc(var(--dir, 1) * 18px) 0; } }
+.yc-studio__main.is-swap img { animation: yc-pop 560ms var(--yc-spring) both; }
+@keyframes yc-pop { from { opacity: 0.2; scale: 1.04; } }
+.yc-studio__out.is-wait { opacity: 0.25; filter: saturate(0.4); }
+.yc-studio__out { transition: opacity 600ms var(--yc-liquid), filter 600ms var(--yc-liquid); }
+@container (max-width: 900px) {
+  .yc-studio__panel { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .yc-studio__out { grid-column: 1 / -1; }
+}
+@container (max-width: 520px) {
+  .yc-studio { padding: 14px; border-radius: 22px; }
+  .yc-studio__panel { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .yc-studio__in { grid-template-columns: 96px minmax(0, 1fr); align-items: end; }
+  .yc-board { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-column: 1 / -1; }
+  .yc-studio__out { grid-template-columns: minmax(0, 1fr); }
+  .yc-studio__thumbs { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .yc-studio__main img { min-height: 0; aspect-ratio: 3 / 4; }
+}
+
+/* 二、业务 Agent 工作台：上面一条案例数字，中间对话和任务中心，下面三条说明 */
+.yc-ai__stats { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--fd-space-5) clamp(28px, 4.4vw, 64px); margin: var(--fd-space-9) 0 0; padding: 0; list-style: none; }
+.yc-ai__stats li { display: flex; align-items: baseline; gap: var(--fd-space-3); font-family: var(--yc-serif); font-size: var(--fd-text-small); letter-spacing: 0.06em; color: var(--fd-ink-2); }
+.yc-ai__stats .yc-num { font-size: clamp(44px, 4.4vw, 64px); color: var(--fd-ink); }
+.yc-ai__case { align-self: center; padding: 6px 14px; border-radius: 999px; box-shadow: inset 0 0 0 0.5px var(--yc-desk-line); color: var(--fd-ink-3) !important; }
+.yc-desk { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); margin-top: var(--fd-space-8); border-radius: 28px; background: #0A0D0F; box-shadow: inset 0 0 0 0.5px var(--fd-line-strong), 0 30px 80px -40px rgba(0, 0, 0, 0.8); overflow: hidden; }
+.yc-desk__bar { grid-column: 1 / -1; display: flex; align-items: center; gap: 12px; height: 52px; padding: 0 12px 0 22px; border-bottom: 0.5px solid var(--fd-line); }
+.yc-desk__title { font-family: var(--yc-serif); font-weight: 500; letter-spacing: 0.1em; }
+.yc-desk__note { font-size: var(--fd-text-caption); color: var(--fd-ink-3); }
+.yc-desk__bar .fd-btn { margin-left: auto; }
+.yc-desk__chat { min-width: 0; min-height: 520px; padding: 22px 24px 26px; }
+.yc-desk__side { min-width: 0; padding: 18px 16px 20px; border-left: 0.5px solid var(--fd-line); background: rgba(143, 179, 214, 0.03); }
+.yc-desk__label { margin: 0 0 8px; padding: 0 10px; font-size: var(--fd-text-caption); letter-spacing: 0.16em; color: var(--fd-ink-3); }
+.yc-tasks { display: grid; gap: 2px; margin: 0; padding: 0; list-style: none; }
+.yc-task__row { display: flex; align-items: center; justify-content: space-between; gap: 12px; width: 100%; min-height: 56px; padding: 8px 10px; border: 0; border-radius: 14px; background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; transition: background-color 420ms var(--yc-liquid), scale 160ms var(--yc-liquid); }
+.yc-task__row:hover { background: var(--fd-hover); transition-duration: 240ms; }
+.yc-task__row:active { scale: 0.985; }
+.yc-task__row[aria-expanded="true"] { background: var(--fd-hover); }
+.yc-task__row:focus-visible { outline: 2px solid var(--fd-focus); outline-offset: -2px; }
+.yc-task__row > span:first-child { display: grid; gap: 2px; min-width: 0; }
+.yc-task__row b { font-weight: var(--fd-weight-medium); font-size: var(--fd-text-body); }
+.yc-task__sub { font-size: var(--fd-text-caption); color: var(--fd-ink-3); font-variant-numeric: tabular-nums; }
+.yc-task__row .fd-tag { flex: none; }
+.yc-task__more { margin: 2px 10px 8px; padding: 10px 12px; border-radius: 10px; background: var(--fd-sunken); font-size: var(--fd-text-small); line-height: 1.7; color: var(--fd-ink-2); animation: yc-details-in 320ms var(--yc-liquid) both; }
+@keyframes yc-details-in { from { opacity: 0; translate: 0 -4px; } }
+.yc-task.is-new { animation: yc-task-in 620ms var(--yc-spring) both; }
+@keyframes yc-task-in { from { opacity: 0; translate: 0 -10px; scale: 0.98; } }
+.yc-ai__points { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--fd-space-8); margin: var(--fd-space-9) 0 0; padding: 0; list-style: none; }
+.yc-ai__points li { padding-top: var(--fd-space-5); border-top: 0.5px solid var(--fd-line); }
+.yc-ai__points h4 { margin: 0 0 var(--fd-space-3); font-family: var(--yc-serif); font-weight: 500; font-size: var(--fd-text-title-sm); letter-spacing: 0.08em; }
+.yc-ai__points p { margin: 0; font-size: var(--fd-text-body); line-height: 1.85; color: var(--fd-ink-2); }
+@container (max-width: 900px) {
+  .yc-desk { grid-template-columns: minmax(0, 1fr); }
+  .yc-desk__side { border-left: 0; border-top: 0.5px solid var(--fd-line); }
+  .yc-desk__chat { min-height: 0; }
+  .yc-ai__points { grid-template-columns: minmax(0, 1fr); gap: var(--fd-space-6); }
+}
+@container (max-width: 520px) { .yc-desk__chat { padding: 16px 14px 20px; } .yc-desk { border-radius: 22px; } }
+
+/* 业务 Agent 示例里的货件草稿 */
+.yc-draft { position: relative; display: grid; gap: var(--fd-space-4); margin-top: var(--fd-space-5); padding: var(--fd-space-6); border-radius: var(--fd-radius-xl); overflow: hidden; animation: yc-draft-in 620ms var(--yc-spring) both; }
+@keyframes yc-draft-in { from { opacity: 0; translate: 0 10px; scale: 0.985; } }
+.yc-draft__head { display: flex; align-items: center; justify-content: space-between; gap: var(--fd-space-4); }
+.yc-draft__head b { font-weight: var(--fd-weight-semibold); }
+.yc-draft .fd-bench__list li { min-height: 36px; padding: var(--fd-space-2) 0; }
+.yc-draft__edit { display: flex; align-items: center; gap: var(--fd-space-4); font-size: var(--fd-text-small); color: var(--fd-ink-2); animation: yc-details-in 320ms var(--yc-liquid) both; }
+.yc-draft__edit[hidden] { display: none; }
+.yc-draft__actions { display: flex; justify-content: flex-end; align-items: center; gap: var(--fd-space-3); }
+.yc-draft__done:focus { outline: none; }
+.yc-draft__done { margin: 0; font-size: var(--fd-text-small); color: var(--fd-ink-2); animation: yc-fade 420ms var(--yc-liquid) both; }
+/* 确认以后，一道月华蓝的光从左扫到右（Fire Ring 清除时的扫线，去掉火星） */
+.yc-draft.is-done::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 2px; background: linear-gradient(90deg, transparent, var(--yc-moon-blue), transparent); transform-origin: left; animation: yc-sweep 1300ms var(--yc-liquid) both; }
+@keyframes yc-sweep { 0% { opacity: 1; scale: 0.08 1; } 45% { opacity: 1; scale: 1 1; } 100% { opacity: 0; scale: 1 1; } }
+.yc-note { margin: 0; font-size: var(--fd-text-caption); line-height: var(--fd-leading-caption); color: var(--fd-ink-3); }
+
+/* 三、自有产品：深色窗框，亮色界面压一点亮度，悬停时恢复；点开放大 */
+.yc-products { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--fd-space-8); margin-top: var(--fd-space-9); }
+.yc-product h4 { margin: var(--fd-space-6) 0 var(--fd-space-2); font-family: var(--yc-serif); font-weight: 500; font-size: var(--fd-text-title); letter-spacing: 0.06em; }
+.yc-product p { margin: 0; font-size: var(--fd-text-body); line-height: 1.8; color: var(--fd-ink-2); }
+.yc-product__meta { margin-bottom: var(--fd-space-3) !important; font-family: var(--yc-serif); font-size: var(--fd-text-small) !important; letter-spacing: 0.1em; color: var(--fd-ink-3) !important; }
+.yc-window { position: relative; margin: 0; overflow: hidden; border-radius: 18px; background: #08090A; box-shadow: inset 0 0 0 0.5px var(--fd-line-strong), 0 24px 60px -30px rgba(0, 0, 0, 0.9); cursor: zoom-in; transition: translate 520ms var(--yc-spring), box-shadow 420ms var(--yc-liquid); }
+.yc-window__bar { display: flex; align-items: center; gap: 6px; height: 34px; padding: 0 14px; border-bottom: 0.5px solid var(--fd-line); }
+.yc-window__bar i { width: 8px; height: 8px; border-radius: 50%; background: var(--fd-line-strong); }
+.yc-window__bar span { flex: 1; margin-right: 34px; text-align: center; font-size: var(--fd-text-caption); letter-spacing: 0.08em; color: var(--fd-ink-3); }
+.yc-window img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: 50% 0; filter: brightness(0.9); transition: filter 420ms var(--yc-liquid), scale 900ms var(--yc-liquid); }
+.yc-window:hover { translate: 0 -4px; }
+.yc-window:hover img { filter: brightness(1); scale: 1.02; transition-duration: 240ms, 900ms; }
+.yc-window:focus-visible { outline: 2px solid var(--fd-focus); outline-offset: 3px; }
+.yc-chips { display: flex; flex-wrap: wrap; gap: 8px; margin: var(--fd-space-5) 0 0; padding: 0; list-style: none; }
+.yc-chips li { padding: 4px 12px; border-radius: 999px; box-shadow: inset 0 0 0 0.5px var(--yc-desk-line); font-size: var(--fd-text-caption); letter-spacing: 0.04em; color: var(--fd-ink-2); }
+.yc-ai #ai-products > .yc-note { margin-top: var(--fd-space-6); }
+@container (max-width: 760px) { .yc-products { grid-template-columns: minmax(0, 1fr); } }
+
+/* 依次浮上来（逐个观察）：作品台和产品卡，每一块进入视野时才浮上来，同一行左边的先到 */
+.yc-js [data-yc-rise-each] > * { opacity: 0; translate: 0 22px; }
+.yc-js [data-yc-rise-each] > .is-in { opacity: 1; translate: 0 0; transition: opacity 480ms var(--yc-liquid), translate 720ms var(--yc-spring); transition-delay: calc(var(--i, 0) * 80ms); }
+@media (prefers-reduced-motion: reduce) { .yc-js [data-yc-rise-each] > * { opacity: 1; translate: none; } }
+
+/* 作品剧照：鼠标移上去在框里慢慢放大一点，移开慢慢回去；不点开 */
+.fd-bench__tile--film .fd-image__frame img { transform-origin: var(--zoom-from, 50% 50%); transition: opacity var(--fd-dur-base) var(--fd-ease-out), scale 1100ms var(--yc-liquid); }   /* 片名贴着上沿的封面用 --zoom-from: 50% 0、贴着下沿的用 50% 100%，放大时不裁片名 */
+@media (hover: hover) and (prefers-reduced-motion: no-preference) { .fd-bench__tile--film .fd-image:hover .fd-image__frame img { scale: 1.06; } }
+
+/* 自有产品界面的大图查看：图从原来的位置长到屏幕中间（展开用回弹，收起用快收），下面是名字和说明 */
+.yc-viewer { position: fixed; inset: 0; z-index: 1000; display: grid; grid-template-rows: 64px minmax(0, 1fr) auto; }
+.yc-viewer[hidden] { display: none; }
+.yc-viewer__scrim { position: absolute; inset: 0; background: rgba(5, 6, 7, 0.9); -webkit-backdrop-filter: blur(18px); backdrop-filter: blur(18px); animation: yc-fade 340ms var(--yc-liquid) both; }
+.yc-viewer.is-out .yc-viewer__scrim { animation: yc-fade-out 300ms var(--yc-close) both; }
+@keyframes yc-fade-out { to { opacity: 0; } }
+.yc-viewer__top { position: relative; display: flex; align-items: center; justify-content: flex-end; gap: 12px; padding: 0 16px; }
+.yc-viewer__stage { position: relative; display: grid; place-items: center; min-height: 0; padding: 0 clamp(56px, 7vw, 96px); }
+.yc-viewer__img { max-width: 100%; max-height: 100%; border-radius: 14px; object-fit: contain; box-shadow: 0 40px 120px rgba(0, 0, 0, 0.6); }
+.yc-viewer__info { position: relative; width: min(100%, 760px); margin: 0 auto; padding: 18px 20px 26px; text-align: center; animation: yc-rise-in 520ms var(--yc-spring) 120ms both; }
+.yc-viewer.is-out .yc-viewer__info { animation: yc-fade-out 200ms var(--yc-close) both; }
+@keyframes yc-rise-in { from { opacity: 0; translate: 0 10px; } }
+.yc-viewer__info h2 { margin: 0; font-family: var(--yc-serif); font-weight: 500; font-size: var(--fd-text-title); letter-spacing: 0.08em; }
+.yc-viewer__info p { margin: 6px 0 0; font-size: var(--fd-text-body); line-height: 1.8; color: var(--fd-ink-2); }
+@media (max-width: 760px) { .yc-viewer__stage { padding: 0 12px; } }
+
+/* ---------- 合作方式：两条线切换，四个阶段在一条线上依次点亮 ---------- */
+.yc-process__tabs { margin-bottom: var(--fd-space-9); }
+.yc-process [role="tab"] .yc-glyph, .yc-studio__tabs [role="tab"] .yc-glyph { width: 15px; height: 15px; margin-right: 8px; transition: color 240ms var(--yc-liquid); }
+.yc-process [role="tab"][aria-selected="true"] .yc-glyph { color: currentColor; }
+.yc-process [data-tone="sun"] { --tone: var(--yc-sun); }
+.yc-process [data-tone="moon"] { --tone: var(--yc-moon-blue); }
+.yc-steps { position: relative; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--fd-space-8); margin: 0; padding: 0; list-style: none; }
+.yc-steps::before, .yc-steps::after { content: ""; position: absolute; left: 7px; right: 0; top: 7px; height: 1px; background: var(--fd-line-strong); }
+.yc-steps::after { background: var(--tone); transform-origin: left; scale: var(--fill, 0) 1; transition: scale 640ms cubic-bezier(0.45, 0, 0.25, 1); }
+/* 切换页签的那一刻：全部一下子回到灰色，不走过渡（脚本加上 is-reset，下一帧去掉） */
+.yc-steps.is-reset::after, .yc-steps.is-reset .yc-steps__node, .yc-steps.is-reset .yc-steps__no { transition: none; }
+.yc-steps li { position: relative; padding-top: 40px; }
+.yc-steps__node { position: absolute; z-index: 1; left: 0; top: 0; width: 15px; height: 15px; border-radius: 50%; background: var(--fd-bg); box-shadow: inset 0 0 0 1px var(--fd-line-strong); scale: 0.8; transition: background-color 420ms var(--yc-liquid), box-shadow 420ms var(--yc-liquid), scale 520ms var(--yc-spring); }
+.yc-steps__no { display: block; font: 200 clamp(40px, 3.6vw, 56px) / 1 var(--yc-serif); color: var(--fd-ink-3); transition: color 420ms var(--yc-liquid); }
+.yc-steps h4 { margin: var(--fd-space-5) 0 var(--fd-space-3); font-family: var(--yc-serif); font-weight: 500; font-size: var(--fd-text-title-sm); letter-spacing: 0.08em; }
+.yc-steps p { margin: 0; font-size: var(--fd-text-body); line-height: 1.85; color: var(--fd-ink-2); }
+.yc-steps li.is-on .yc-steps__node { background: var(--tone); box-shadow: none; scale: 1; }
+.yc-steps li.is-on .yc-steps__no { color: var(--fd-ink); }
+html:not(.yc-js) .yc-steps li .yc-steps__node { background: var(--tone); scale: 1; }
+@container (max-width: 760px) {
+  .yc-steps { grid-template-columns: minmax(0, 1fr); gap: var(--fd-space-7); }
+  .yc-steps::before, .yc-steps::after { right: auto; bottom: 8px; width: 1px; height: auto; }
+  .yc-steps::after { transform-origin: top; scale: 1 var(--fill, 0); }
+  .yc-steps li { padding: 0 0 0 40px; }
+  .yc-steps__no { font-size: 36px; }
+}
+@media (prefers-reduced-motion: reduce) { .yc-steps::after, .yc-steps__node, .yc-steps__no { transition: none; } }
+
+/* 联系方式旁边的复制按钮 */
+.yc-copy { flex: none; }
+.yc-reach li { display: inline-flex; align-items: center; gap: var(--fd-space-3); }
+
+/* ---------- 结尾：海边黄昏的剧照上写结束语和联系方式 ---------- */
+.yc-closing { position: relative; isolation: isolate; overflow: hidden; margin-top: var(--fd-space-section); }
+.yc-closing__img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: var(--focus, 50% 70%); }
+.yc-closing::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(to bottom, var(--fd-bg), color-mix(in srgb, var(--yc-ground) 55%, transparent) 30%, color-mix(in srgb, var(--yc-ground) 60%, transparent) 70%, var(--fd-bg)); }
+.yc-closing .fd-contact__title { max-width: none; line-height: 1.3; letter-spacing: 0.12em; }
+/* 手机上邮箱跟着屏宽略缩，让“复制邮箱”和它留在同一行：一行能放下的宽度 = 屏宽 − 两边边距 − 按钮和间距；最小和电话号码一样大，再窄才换行 */
+.yc-closing .fd-contact__mail { font-size: clamp(var(--fd-text-body-lg), (100vw - 2 * var(--fd-space-gutter) - 124px) / 10.3, calc(var(--fd-text-lede) * 1.4)); }
+.yc-reach { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--fd-space-3) var(--fd-space-8); margin: var(--fd-space-7) 0 0; padding: 0; list-style: none; font-size: var(--fd-text-body-lg); color: var(--fd-ink-2); }
+.yc-reach b { margin-right: var(--fd-space-3); font-family: var(--yc-serif); font-weight: 400; letter-spacing: 0.12em; color: var(--fd-ink-2); }
+.yc-reach a { color: var(--fd-ink); text-decoration: none; border-bottom: 0.5px solid var(--fd-line-strong); }
+.yc-reach a:hover { border-bottom-color: currentColor; }
+.yc-qr { margin: var(--fd-space-9) 0 0; display: flex; flex-direction: column; align-items: center; gap: var(--fd-space-4); }
+.yc-qr img { width: 132px; height: 132px; border-radius: var(--fd-radius-lg); background: var(--yc-on-photo); padding: 8px; }
+.yc-qr figcaption { font-family: var(--yc-serif); font-size: var(--fd-text-small); letter-spacing: 0.12em; color: var(--fd-ink-2); }
+
+/* 页脚的标志 */
+.fd-footer__brand .yc-logo { display: block; width: 132px; }
+.fd-footer__home { margin-bottom: var(--fd-space-4); }
